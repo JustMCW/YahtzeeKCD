@@ -1,17 +1,17 @@
 
 # Yahtzee / KCD2 mini game
-Implemented a variation of yahtzee in C, played in Kingdom Come Deliverance I and II
+A variation of yahtzee written in C, the game is also played in Kingdom Come Deliverance I and II.
 
 Read this variation's rule here:  
 https://kingdom-come-deliverance.fandom.com/wiki/Dice/KCD2
 
 ## Build
 
-To build the executable
+To build the executable:
 ```
 make
 ```
-then running
+Running it:
 ```
 make run
 ```

@@ -33,10 +33,8 @@ struct dice_state {
 };
 
 
-
-
 int roll_dice() {
-	return(rand() % 6) + 1;
+	return (int) (random() % 6) + 1;
 }
 
 
@@ -97,6 +95,14 @@ Internal function for recursively match patterns until there are no more.
 * Modifies count_table
 */
 int match_all_score_pattern(int* count_table) {
+
+	/*
+	Filter approach, the higher one contains the lower one.
+	- six in a row
+	- five in a row
+	- triplets or more
+	- individual score
+	*/
 	
 	// SIX IN A ROW
 	if (
@@ -161,17 +167,16 @@ int match_all_score_pattern(int* count_table) {
 		}
 	}
 
+	// Indiviual 1s & 5s leftover.
 	int one_or_five_scores = 0;
 	if (count_table[0] >= 1) {
 		one_or_five_scores += count_table[0] * 100;
 		count_table[0] = 0;
 	}
-
 	if (count_table[4] >= 1) {
 		one_or_five_scores += count_table[4] * 50;
 		count_table[4] = 0;
 	}
-	// there cannot be 1-5 or 2-6 patterns if we used all of them already.
 
 	return one_or_five_scores;
 }

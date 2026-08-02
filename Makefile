@@ -1,9 +1,9 @@
 CC=gcc
 CFLAGS = -Wall -Wextra
 
-FILES = src/main.c src/game.c
+FILES = src/game.c
 
-all: $(FILES)
+all: $(FILES) src/main.c 
 	mkdir -p build
 	$(CC) $(CFLAGS) $^ -o build/run
 
